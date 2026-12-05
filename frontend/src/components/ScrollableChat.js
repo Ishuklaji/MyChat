@@ -3,10 +3,11 @@ import { useEffect } from "react";
 // import ScrollableFeed from "react-scrollable-feed";
 import { isLastMessage, isSameSender, isSameSenderMargin, isSameUser, } from "../config/ChatLogics";
 import { ChatState } from "../Context/ChatProvider";
+import { getAccent } from "../config/chatTheme";
 
 const REACTION_EMOJIS = ["👍", "❤️", "😂", "😮", "😢"];
 
-const ReactionSummary = ({ reactions, currentUserId, onReact }) => {
+const ReactionSummary = ({ reactions, currentUserId, onReact, scheme }) => {
     if (!reactions || reactions.length === 0) return null;
 
     const grouped = reactions.reduce((acc, r) => {
@@ -28,9 +29,10 @@ const ReactionSummary = ({ reactions, currentUserId, onReact }) => {
                         px={2}
                         py="1px"
                         borderRadius="full"
-                        bg={mine ? "teal.100" : "blackAlpha.100"}
+                        bg={mine ? `${scheme}.100` : "blackAlpha.100"}
+                        color={mine ? "gray.800" : undefined}
                         border={mine ? "1px solid" : "none"}
-                        borderColor="teal.400"
+                        borderColor={`${scheme}.400`}
                     >
                         {emoji} {reactors.length}
                     </Box>
@@ -41,9 +43,10 @@ const ReactionSummary = ({ reactions, currentUserId, onReact }) => {
 };
 
 const ScrollableChat = ({ messages, reactToMessage }) => {
-    const { user } = ChatState();
-    const ownBubbleBg = useColorModeValue("#BEE3F8", "blue.600");
-    const otherBubbleBg = useColorModeValue("#B9F5D0", "green.600");
+    const { user, chatSettings } = ChatState();
+    const scheme = getAccent(chatSettings.accent).scheme;
+    const ownBubbleBg = useColorModeValue(`${scheme}.100`, `${scheme}.600`);
+    const otherBubbleBg = useColorModeValue("white", "gray.600");
 
     useEffect(() => {
         let scrl = document.getElementById("scrl");
@@ -87,6 +90,7 @@ const ScrollableChat = ({ messages, reactToMessage }) => {
                                         px="15px"
                                         py="5px"
                                         cursor="default"
+                                        boxShadow="sm"
                                     >
                                         {m.content}
                                     </Box>
@@ -113,6 +117,7 @@ const ScrollableChat = ({ messages, reactToMessage }) => {
                             <ReactionSummary
                                 reactions={m.reactions}
                                 currentUserId={user._id}
+                                scheme={scheme}
                                 onReact={(emoji) => reactToMessage && reactToMessage(m._id, emoji)}
                             />
                         </Box>

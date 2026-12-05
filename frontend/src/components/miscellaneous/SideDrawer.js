@@ -18,6 +18,8 @@ import axios from "axios";
 import UserListItem from "../userAvatar/UserListItem";
 import { getSender } from "../../config/ChatLogics";
 import { BASE_URL } from "../../config/api";
+import { getAccent } from "../../config/chatTheme";
+import ChatSettingsModal from "./ChatSettingsModal";
 
 const SideDrawer = () => {
     const [search, setSearch] = useState("");
@@ -32,13 +34,16 @@ const SideDrawer = () => {
         setNotification,
         chats,
         setChats,
+        chatSettings,
     } = ChatState();
 
     const toast = useToast();
     const { colorMode, toggleColorMode } = useColorMode();
     const barBg = useColorModeValue("white", "gray.800");
+    const accent = getAccent(chatSettings.accent);
 
     const { isOpen, onOpen, onClose } = useDisclosure();
+    const settings = useDisclosure();
 
     const history = useNavigate();
 
@@ -143,12 +148,21 @@ const SideDrawer = () => {
                     fontSize="2xl"
                     fontFamily="Work sans"
                     fontWeight="700"
-                    bgGradient="linear(to-r, teal.400, purple.500)"
+                    bgGradient={`linear(to-r, ${accent.scheme}.400, ${accent.alt}.500)`}
                     bgClip="text"
                 >
                     La Charla
                 </Text>
                 <Flex alignItems="center">
+                    <Tooltip label="Chat wallpaper & theme" hasArrow>
+                        <IconButton
+                            aria-label="Chat wallpaper and theme"
+                            onClick={settings.onOpen}
+                            variant="ghost"
+                            mr={1}
+                            icon={<span role="img" aria-hidden="true">🎨</span>}
+                        />
+                    </Tooltip>
                     <IconButton
                         aria-label="Toggle color mode"
                         onClick={toggleColorMode}
@@ -233,6 +247,8 @@ const SideDrawer = () => {
                     </DrawerBody>
                 </DrawerContent>
             </Drawer>
+
+            <ChatSettingsModal isOpen={settings.isOpen} onClose={settings.onClose} />
         </>
     )
 }

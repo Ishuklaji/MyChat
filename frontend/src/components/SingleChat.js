@@ -1,4 +1,4 @@
-import { FormControl, Input, Box, Text, IconButton, Spinner, useToast, Image, useColorModeValue } from "@chakra-ui/react";
+import { FormControl, Input, Box, Text, IconButton, Spinner, useToast, Image, useColorModeValue, useColorMode } from "@chakra-ui/react";
 import "./styles.css";
 import { getSender, getSenderFull } from "../config/ChatLogics";
 import React, { useEffect, useState } from "react";
@@ -13,6 +13,7 @@ import io from "socket.io-client";
 import UpdateGroupChatModal from "./miscellaneous/UpdateGroupChatModal";
 import { ChatState } from "../Context/ChatProvider";
 import { BASE_URL } from "../config/api";
+import { getWallpaperStyle } from "../config/chatTheme";
 const ENDPOINT = BASE_URL;
 var socket, selectedChatCompare;
 
@@ -38,8 +39,10 @@ const SingleChat = ({ fetchAgain, setFetchAgain }) => {
     //     },
     // };
 
-    const { selectedChat, setSelectedChat, user, notification, setNotification } =
+    const { selectedChat, setSelectedChat, user, notification, setNotification, chatSettings } =
         ChatState();
+    const { colorMode } = useColorMode();
+    const wallpaperStyle = getWallpaperStyle(chatSettings, colorMode);
 
     const fetchMessages = async () => {
         if (!selectedChat) return;
@@ -252,6 +255,7 @@ const SingleChat = ({ fetchAgain, setFetchAgain }) => {
                         justifyContent="space-between"
                         p={3}
                         bg={messagesBg}
+                        style={wallpaperStyle || undefined}
                         w="100%"
                         h="auto"
                         borderRadius="lg"

@@ -7,11 +7,13 @@ import GroupChatModal from "./miscellaneous/GroupChatModal";
 import { ChatState } from "../Context/ChatProvider";
 import { AddIcon } from "@chakra-ui/icons";
 import { BASE_URL } from "../config/api";
+import { getAccent } from "../config/chatTheme";
 
 const MyChats = ({ fetchAgain }) => {
   const [loggedUser, setLoggedUser] = useState();
 
-  const { selectedChat, setSelectedChat, user, chats, setChats } = ChatState();
+  const { selectedChat, setSelectedChat, user, chats, setChats, chatSettings } = ChatState();
+  const scheme = getAccent(chatSettings.accent).scheme;
 
   const toast = useToast();
   const panelBg = useColorModeValue("white", "gray.800");
@@ -72,7 +74,7 @@ const MyChats = ({ fetchAgain }) => {
         <GroupChatModal>
           <Button
             display="flex"
-            colorScheme="teal"
+            colorScheme={scheme}
             variant="solid"
             fontSize={{ base: "17px", md: "10px", lg: "17px" }}
             rightIcon={<AddIcon />}
@@ -95,7 +97,7 @@ const MyChats = ({ fetchAgain }) => {
               <Box
                 onClick={() => setSelectedChat(chat)}
                 cursor="pointer"
-                bg={selectedChat === chat ? "teal.400" : inactiveBg}
+                bg={selectedChat === chat ? `${scheme}.400` : inactiveBg}
                 color={selectedChat === chat ? "white" : inactiveColor}
                 px={3}
                 py={2}

@@ -59,6 +59,8 @@ cd frontend && npm start
 ![](https://github.com/Ishuklaji/MyChat/blob/master/screenshots/user%20profile.png?raw=true)
 ### Dark Mode
 Toggle light/dark theme from the top bar.
+### Chat Wallpaper & Theme
+Click the 🎨 button in the top bar to pick a theme colour (teal, purple, blue, pink, orange, green) and a chat wallpaper (gradients, dots, grid, or your own uploaded image). Choices work in light and dark mode and are remembered in your browser.
 ### Message Reactions
 Hover a message to react with an emoji; reactions sync live to everyone in the chat.
 ## Made By
